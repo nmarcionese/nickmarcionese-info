@@ -11,9 +11,9 @@ npm run dev
 
 ## Updating Content
 
-All portfolio copy, availability status, skills, work history, and projects live in a single typed file:
+All portfolio copy, systems, skills, and work history live in a single typed file:
 
-- `src/data/portfolio.ts` — edit profile info, bio, metrics, skills, experience timeline, and projects.
+- `src/data/portfolio.ts` — edit profile info, bio, metrics, agentic systems, skills, and experience timeline.
 - `public/NickMarcionese_Resume.pdf` — replace this file to update the downloadable resume PDF.
 
 ## Build & Deploy (Firebase Hosting)

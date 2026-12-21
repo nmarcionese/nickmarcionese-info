@@ -12,7 +12,6 @@ export interface ProfileData {
   company: string;
   department: string;
   location: string;
-  greeting: string;
   headline: string;
   subheadline: string;
   availability: {
@@ -78,7 +77,6 @@ export const profile: ProfileData = {
   company: 'MJH Life Sciences',
   department: 'Product & Engineering',
   location: 'Greater Philadelphia Area',
-  greeting: 'Hello, my name is',
   headline:
     'I lead software delivery by running a fleet of AI coding agents the way a project manager runs a team.',
   subheadline:
