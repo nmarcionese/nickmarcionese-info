@@ -10,10 +10,10 @@ export function ExperienceSection() {
     >
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          index="02"
+          index="03"
           tag="Experience"
           title="Career Progression"
-          subtitle="Started as a Junior Production Engineer and earned four consecutive promotions through company growth, reorganization, and two acquisitions."
+          subtitle="15+ years spanning production engineering, front-end team leadership, and now operating AI coding agent fleets at MJH Life Sciences."
         />
 
         <div className="relative ml-2 border-l border-white/10 pl-7 sm:ml-4 sm:pl-10">

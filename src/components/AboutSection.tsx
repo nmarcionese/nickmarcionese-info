@@ -12,11 +12,11 @@ export function AboutSection() {
           index="01"
           tag="About"
           title="About Me"
-          subtitle="A decade of building data-driven, pixel-accurate interactive experiences — combined with modern React and full-stack JavaScript."
+          subtitle="15+ years of web development experience, now designing and operating agentic software delivery systems at MJH Life Sciences."
         />
 
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Narrative + Impact Metrics */}
+        {/* Top Row: Narrative + Metrics & Toolkit */}
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-4 text-base leading-relaxed text-slate-300">
               {about.paragraphs.map((paragraph, idx) => (
@@ -42,13 +42,35 @@ export function AboutSection() {
                 </div>
               ))}
             </div>
+
+            {/* How I Work — Operating Principles */}
+            <div>
+              <h3 className="font-mono text-xs font-semibold tracking-wider text-blue-400 uppercase">
+                How I Work
+              </h3>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {about.principles.map((principle) => (
+                  <div
+                    key={principle.title}
+                    className="rounded-xl border border-white/[0.07] bg-[#0c1018]/80 p-4"
+                  >
+                    <h4 className="font-mono text-xs font-semibold text-white">
+                      {principle.title}
+                    </h4>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                      {principle.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Skills Matrix */}
+          {/* Right Column: Tools & Stack */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-white/[0.08] bg-[#0e121b] p-6">
               <h3 className="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                Technical Toolkit
+                Tools &amp; Technical Stack
               </h3>
 
               <div className="mt-6 space-y-6">
@@ -71,6 +93,33 @@ export function AboutSection() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* What I Do — 5 Core Responsibilities */}
+        <div className="mt-14 border-t border-white/[0.06] pt-12">
+          <h3 className="font-mono text-xs font-semibold tracking-wider text-blue-400 uppercase">
+            What I Do
+          </h3>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {about.whatIDo.map((pillar, idx) => (
+              <div
+                key={pillar.title}
+                className="rounded-2xl border border-white/[0.08] bg-[#0e121b]/90 p-5 transition-colors hover:border-blue-500/30"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-xs text-blue-400">
+                    0{idx + 1}
+                  </span>
+                  <h4 className="text-sm font-semibold text-white">
+                    {pillar.title}
+                  </h4>
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  {pillar.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

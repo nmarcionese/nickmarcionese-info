@@ -1,7 +1,3 @@
-import personalSiteImg from '../assets/personalSite.png';
-import mernGoogleBookImg from '../assets/mern-google-book-search.png';
-import reactClickyImg from '../assets/reactClicky.png';
-
 export interface SocialLinks {
   github: string;
   linkedin: string;
@@ -13,6 +9,8 @@ export interface ProfileData {
   shortName: string;
   monogram: string;
   role: string;
+  company: string;
+  department: string;
   location: string;
   greeting: string;
   headline: string;
@@ -35,6 +33,24 @@ export interface HighlightMetric {
   detail: string;
 }
 
+export interface ResponsibilityPillar {
+  title: string;
+  description: string;
+}
+
+export interface OperatingPrinciple {
+  title: string;
+  description: string;
+}
+
+export interface SystemItem {
+  id: string;
+  name: string;
+  badge: string;
+  description: string;
+  icon: 'workflow' | 'cpu' | 'shield' | 'database' | 'book' | 'calendar';
+}
+
 export interface SkillGroup {
   category: string;
   items: string[];
@@ -50,99 +66,227 @@ export interface RoleEntry {
   tags?: string[];
 }
 
-export interface ProjectItem {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  image: string;
-  imageBg?: 'dark' | 'light';
-  technologies: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-}
-
 /**
- * Edit this file to update all copy, experience entries, skills, and projects
+ * Edit this file to update all copy, systems, experience entries, and skills
  * across the entire site.
  */
 export const profile: ProfileData = {
   name: 'Nicholas Marcionese',
   shortName: 'Nick Marcionese',
   monogram: '{NM}',
-  role: 'Front-End Developer',
+  role: 'Agentic Project Manager',
+  company: 'MJH Life Sciences',
+  department: 'Product & Engineering',
   location: 'Greater Philadelphia Area',
   greeting: 'Hello, my name is',
-  headline: "I'm a Front-End Developer based in the Greater Philadelphia Area.",
+  headline:
+    'I lead software delivery by running a fleet of AI coding agents the way a project manager runs a team.',
   subheadline:
-    'Building dynamic, data-driven web experiences with 10+ years of front-end engineering craft and a focus on clean, maintainable UI.',
+    'Agentic Project Manager at MJH Life Sciences with 15+ years of web development experience. I scope the work, route it to the right agent and model, hold the quality gates, and ship to production.',
   availability: {
-    show: true,
+    show: false,
     label: 'Open to new opportunities',
   },
   resumeUrl: '/NickMarcionese_Resume.pdf',
   socials: {
     github: 'https://github.com/nmarcionese',
-    linkedin: 'https://www.linkedin.com/in/nick-marcionese-39504189/',
+    linkedin: 'https://www.linkedin.com/in/nick-m-39504189/',
     email: 'nmarcionese@gmail.com',
   },
   quickFacts: [
+    { label: 'role', value: 'Agentic Project Manager' },
+    { label: 'company', value: 'MJH Life Sciences' },
+    { label: 'experience', value: '15+ yrs Web Development' },
+    { label: 'fleet', value: 'Up to 25 concurrent seats' },
     { label: 'location', value: 'Greater Philadelphia, PA' },
-    { label: 'focus', value: 'Front-End / UI Engineering' },
-    { label: 'experience', value: '10+ years in production' },
-    { label: 'core_stack', value: 'React, TypeScript, JS, CSS' },
   ],
 };
 
 export const about = {
   paragraphs: [
-    'Front-end developer in the Greater Philadelphia Area with 10+ years of experience in the ad-tech industry using JavaScript, CSS, and HTML to build dynamic, data-driven web and mobile advertisements. Focused on bringing that deep production experience to modern UI and front-end engineering roles.',
-    'Completed the Penn LPS Coding Boot Camp to expand into modern full-stack JavaScript technologies including React, Node.js, Express, and relational/NoSQL databases.',
-    'Dedicated, collaborative team member who enjoys digging into tough technical problems, helping teammates unblock issues, and putting in the craft to deliver polished solutions on tight deadlines.',
+    'My job moved from managing tickets to designing and operating the system that does the work. At MJH Life Sciences (Product & Engineering), I lead software delivery by coordinating parallel AI coding agents—scoping clean work, routing tasks by size and risk, enforcing quality gates, and shipping reliably to production.',
+    'Backed by 15+ years of hands-on web development and team leadership, I bridge business owners, tech leads, and autonomous engineering workflows so complex multi-repo programs stay predictable, safe, and visibly on track.',
   ],
   metrics: [
     {
-      value: '10+',
-      label: 'Years Front-End',
-      detail: 'Production JS, HTML5 & CSS',
+      value: '15+',
+      label: 'Years Web Dev',
+      detail: 'Hands-on engineering & delivery',
     },
     {
-      value: '4×',
-      label: 'Promotions',
-      detail: 'Jr. Engineer to Sr. Developer',
+      value: '25',
+      label: 'Concurrent Seats',
+      detail: 'Guarded parallel agents on 1 workstation',
     },
     {
-      value: '$20M+',
-      label: 'Annual Ad Volume',
-      detail: 'PointRoll automotive team',
+      value: 'Top Tier',
+      label: 'AI Adoption',
+      detail: 'Company AI-adoption scorecard',
     },
     {
-      value: 'Penn LPS',
-      label: 'Full-Stack Cert',
-      detail: 'Modern React & Node.js',
+      value: '100%',
+      label: 'DB Dry Runs',
+      detail: 'Preflight, rollback & verification',
     },
   ] satisfies HighlightMetric[],
+  whatIDo: [
+    {
+      title: 'Run an AI engineering team',
+      description:
+        'Coordinate parallel agent "seats" (Claude and Codex) that each take a ticket, build it in an isolated git worktree, test it, and open a pull request. I make the decisions they can’t, and they do the building.',
+    },
+    {
+      title: 'Turn work into agent-ready tickets',
+      description:
+        'Break epics into single-feature tickets with allowed paths, acceptance criteria, and an executable check so an agent can pick one up cold and finish it.',
+    },
+    {
+      title: 'Route by size and risk',
+      description:
+        'Send large or risky work (database migrations, security, payments) to the most capable model, routine fixes to faster tiers, and admin to the lightest tier—keeping quality high and spend inside weekly budgets.',
+    },
+    {
+      title: 'Hold the gates',
+      description:
+        'Nothing merges without automated security scans, CI, and a two-pass review (Codex finds issues, Claude verifies them). Production database changes require a preflight, a rolled-back dry run, and named human sign-off.',
+    },
+    {
+      title: 'Keep stakeholders informed',
+      description:
+        'Write plain-language updates for business owners separate from technical decisions for tech leads, and publish live project timelines that agents keep current.',
+    },
+  ] satisfies ResponsibilityPillar[],
+  principles: [
+    {
+      title: 'Decide once',
+      description: 'Every decision gets recorded so no agent asks the same question twice.',
+    },
+    {
+      title: 'Blockers first',
+      description: 'Anything blocking people or dependent tickets moves straight to the front of the queue.',
+    },
+    {
+      title: 'Done means live',
+      description: 'Merged, deployed, verified, and closed—never marked complete ahead of production.',
+    },
+    {
+      title: 'Humans approve outward actions',
+      description: 'Messages to people, production writes, and deploys each require an explicit OK.',
+    },
+  ] satisfies OperatingPrinciple[],
   skillGroups: [
     {
-      category: 'Languages',
-      items: ['JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'SQL / MySQL', 'Node.js'],
+      category: 'AI Agents & Orchestration',
+      items: [
+        'Claude Code (Opus, Sonnet, Haiku, Fable)',
+        'OpenAI Codex',
+        'Google Antigravity (Gemini)',
+        'OpenRig',
+        'Beads',
+      ],
     },
     {
-      category: 'Front-End & UI',
-      items: ['React', 'Tailwind CSS', 'Bootstrap', 'jQuery', 'Responsive Design', 'Dynamic HTML5'],
+      category: 'Web & Platform Stack',
+      items: ['Astro', 'React', 'TypeScript', 'Vercel', 'Supabase / Postgres', 'Sanity'],
     },
     {
-      category: 'Backend & Data',
-      items: ['Express.js', 'REST APIs', 'MongoDB', 'Mongoose', 'Sequelize', 'JSON / XML'],
+      category: 'Delivery & Collaboration',
+      items: ['GitHub', 'Jira', 'Microsoft Teams', 'Two-Pass PR Review', 'Migration Gates'],
     },
     {
-      category: 'Workflow & Design',
-      items: ['Git & GitHub', 'Vite', 'Firebase Hosting', 'Adobe Creative Suite'],
+      category: 'Core Engineering',
+      items: ['JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Node.js', 'REST APIs'],
     },
   ] satisfies SkillGroup[],
 };
 
+export const systems: SystemItem[] = [
+  {
+    id: 'orchestrator',
+    name: 'Orchestrator',
+    badge: 'Scheduler',
+    description:
+      'A scheduler of small agents that dispatch work, shepherd PRs through review, clean up disk and stale tickets, watch for new production errors, and post a daily standup.',
+    icon: 'workflow',
+  },
+  {
+    id: 'rig-dispatch',
+    name: 'Rig Dispatch',
+    badge: 'Multi-Repo Queue',
+    description:
+      'Assigns queued tickets to free agent seats across repositories in strict priority order, enforcing memory, disk, and usage guards while routing review findings back as numbered fix rounds until a PR is clean.',
+    icon: 'cpu',
+  },
+  {
+    id: 'pr-shepherd',
+    name: 'PR Shepherd & Two-Pass Reviewer',
+    badge: 'Quality Gate',
+    description:
+      'Reviews every push with a two-pass workflow (Codex finds issues, Claude verifies them). Findings are graded P0–P4, and a PR becomes merge-ready only with zero P0/P1 issues.',
+    icon: 'shield',
+  },
+  {
+    id: 'migration-gate',
+    name: 'Migration Gate',
+    badge: 'Production Safety',
+    description:
+      'Enforces strict schema safety: no code that depends on a database change merges before that change passes preflight, a rolled-back dry run, verification, and named human sign-off in production.',
+    icon: 'database',
+  },
+  {
+    id: 'skills-library',
+    name: 'Skills Library',
+    badge: 'Reusable Playbooks',
+    description:
+      'Standardized playbooks for agents covering stakeholder comms, PR reviews, board refreshes, seat triage, sprint cleanup, smoke tests, and on-time delivery.',
+    icon: 'book',
+  },
+  {
+    id: 'live-project-boards',
+    name: 'Live Project Boards',
+    badge: 'Live Timelines',
+    description:
+      'Automatically generated rollout timelines across concurrent multi-repo programs, refreshed and republished whenever work lands.',
+    icon: 'calendar',
+  },
+];
+
 export const experience: RoleEntry[] = [
+  {
+    title: 'Agentic Project Manager',
+    company: 'MJH Life Sciences',
+    period: '2026 — Present',
+    location: 'Cranbury, NJ · Product & Engineering',
+    summary:
+      'Leading software delivery by designing and operating an AI coding agent fleet across multiple concurrent programs and repositories.',
+    highlights: [
+      'Ranked in the top tier of the company’s AI-adoption scorecard.',
+      'Ran up to 25 concurrent Claude and Codex agent seats on a single workstation with memory, disk, and weekly budget guards.',
+      'Enforced dry-run, rollback, and verification gates on 100% of production database changes alongside two-pass P0–P4 PR reviews.',
+      'Delivered multiple concurrent programs across repositories, each backed by automated, agent-maintained live rollout timelines.',
+    ],
+    tags: [
+      'Claude Code',
+      'OpenAI Codex',
+      'Google Antigravity',
+      'OpenRig',
+      'Beads',
+      'GitHub',
+      'Vercel',
+      'Supabase / Postgres',
+      'Astro',
+      'Sanity',
+    ],
+  },
+  {
+    title: 'Web Development, Team Lead',
+    company: 'MJH Life Sciences',
+    period: '2020 — 2025',
+    location: 'Cranbury, NJ',
+    summary:
+      'Led web development initiatives and engineering delivery across MJH Life Sciences digital platforms prior to transitioning into Agentic Project Management.',
+    tags: ['Web Development', 'Team Leadership', 'Product & Engineering'],
+  },
   {
     title: 'Senior Creative Developer',
     company: 'Sizmek',
@@ -205,45 +349,9 @@ export const experience: RoleEntry[] = [
   },
 ];
 
-export const projects: ProjectItem[] = [
-  {
-    id: 'personal-site',
-    title: 'Personal Portfolio',
-    category: 'Portfolio & Branding',
-    description:
-      'Personal developer portfolio rebuilt with a modern Vite, React, TypeScript, and Tailwind CSS architecture, centralized typed content, and Firebase Hosting deployment.',
-    image: personalSiteImg,
-    imageBg: 'dark',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Firebase'],
-    githubUrl: 'https://github.com/nmarcionese/nickmarcionese-info',
-  },
-  {
-    id: 'mern-google-book-search',
-    title: 'MERN Google Book Search',
-    category: 'Full-Stack Web App',
-    description:
-      'Full-stack book discovery and reading-list application powered by the Google Books API, allowing users to search titles, inspect details, and persist favorites in MongoDB.',
-    image: mernGoogleBookImg,
-    imageBg: 'light',
-    technologies: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Google Books API'],
-    githubUrl: 'https://github.com/nmarcionese',
-  },
-  {
-    id: 'react-clicky-game',
-    title: 'Boot Camp Technology Clicky Game',
-    category: 'Interactive React Game',
-    description:
-      'Fast-paced memory challenge built with React where cards shuffle on every click — testing component state management, score tracking, and responsive feedback.',
-    image: reactClickyImg,
-    imageBg: 'dark',
-    technologies: ['React', 'JavaScript', 'CSS3', 'State Management'],
-    githubUrl: 'https://github.com/nmarcionese',
-  },
-];
-
 export const navItems = [
   { id: 'about', label: 'About' },
+  { id: 'systems', label: 'Systems' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ] as const;

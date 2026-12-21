@@ -1,8 +1,8 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
+import { SystemsSection } from './components/SystemsSection';
 import { ExperienceSection } from './components/ExperienceSection';
-import { ProjectsSection } from './components/ProjectsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
@@ -21,8 +21,8 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <AboutSection />
+        <SystemsSection />
         <ExperienceSection />
-        <ProjectsSection />
         <ContactSection />
       </main>
 

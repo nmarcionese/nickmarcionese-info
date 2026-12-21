@@ -27,7 +27,7 @@ export function ContactSection() {
           index="04"
           tag="Contact"
           title="Let's Connect"
-          subtitle="Interested in collaborating, discussing a front-end role, or just want to say hello? Reach out anytime."
+          subtitle="Interested in collaborating, talking agentic engineering workflows, or just want to say hello? Reach out anytime."
         />
 
         <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1523] via-[#0d111a] to-[#0a0d14] p-8 sm:p-10">

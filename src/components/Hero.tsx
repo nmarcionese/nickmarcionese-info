@@ -32,8 +32,8 @@ export function Hero() {
               </div>
             )}
 
-            <p className="font-mono text-sm text-blue-400 sm:text-base">
-              {profile.greeting}
+            <p className="font-mono text-xs tracking-wider text-blue-400 uppercase sm:text-sm">
+              {profile.company} · {profile.department}
             </p>
 
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
@@ -51,10 +51,10 @@ export function Hero() {
             {/* Primary CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
-                href="#projects"
+                href="#systems"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#0055fe] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-500 hover:shadow-blue-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
-                View Projects
+                Explore Systems
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
@@ -109,7 +109,7 @@ export function Hero() {
                   <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
                 </div>
                 <span className="font-mono text-xs text-slate-500">
-                  developer.config.ts
+                  profile.config.ts
                 </span>
                 <span className="font-mono text-[11px] text-blue-400/90">
                   {profile.monogram}
@@ -119,7 +119,7 @@ export function Hero() {
               <div className="p-6 font-mono text-xs leading-6 sm:text-sm sm:leading-7">
                 <div className="text-slate-500">
                   <span className="text-blue-400">export const</span>{' '}
-                  <span className="text-slate-100">developer</span> = &#123;
+                  <span className="text-slate-100">profile</span> = &#123;
                 </div>
                 <div className="mt-1 space-y-1.5 pl-4">
                   {profile.quickFacts.map((fact) => (
