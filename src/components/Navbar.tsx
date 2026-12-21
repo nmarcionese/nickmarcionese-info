@@ -3,10 +3,17 @@ import { FileText, Menu, X } from 'lucide-react';
 import { navItems, profile } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
-export function Navbar() {
+interface NavbarProps {
+  currentPath: string;
+  onNavigate: (path: string, hash?: string) => void;
+}
+
+export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [scrolled, setScrolled] = useState(false);
+
+  const isBlogRoute = currentPath.startsWith('/blog');
 
   useEffect(() => {
     const onScroll = () => {
@@ -21,6 +28,11 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (isBlogRoute) {
+      setActiveSection('');
+      return;
+    }
+
     const sections = navItems
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);
@@ -42,7 +54,7 @@ export function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [isBlogRoute]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -57,6 +69,24 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  const handleSectionClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    event.preventDefault();
+    setMobileOpen(false);
+    onNavigate('/', sectionId);
+  };
+
+  const handleRouteClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    path: string
+  ) => {
+    event.preventDefault();
+    setMobileOpen(false);
+    onNavigate(path);
+  };
+
   return (
     <>
       <header
@@ -68,10 +98,10 @@ export function Navbar() {
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <a
-            href="#top"
-            onClick={() => setActiveSection('')}
-            className="group inline-flex items-center gap-1.5 font-mono text-lg font-semibold tracking-tight text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 rounded"
-            aria-label={`${profile.name} — back to top`}
+            href="/"
+            onClick={(e) => handleRouteClick(e, '/')}
+            className="group inline-flex items-center gap-1.5 rounded font-mono text-lg font-semibold tracking-tight text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70"
+            aria-label={`${profile.name} — home`}
           >
             <span className="text-blue-400 transition-transform duration-200 group-hover:-translate-x-0.5">
               &#123;
@@ -84,11 +114,12 @@ export function Navbar() {
 
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = !isBlogRoute && activeSection === item.id;
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={`/#${item.id}`}
+                  onClick={(e) => handleSectionClick(e, item.id)}
                   className={`rounded-lg px-3.5 py-2 font-mono text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 ${
                     isActive
                       ? 'bg-blue-500/10 text-white'
@@ -100,6 +131,19 @@ export function Navbar() {
                 </a>
               );
             })}
+
+            <a
+              href="/blog"
+              onClick={(e) => handleRouteClick(e, '/blog')}
+              className={`rounded-lg px-3.5 py-2 font-mono text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 ${
+                isBlogRoute
+                  ? 'bg-blue-500/15 text-white'
+                  : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
+              }`}
+            >
+              <span className="mr-0.5 text-blue-400">/</span>
+              Blog
+            </a>
 
             <a
               href={profile.resumeUrl}
@@ -126,7 +170,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 z-50 md:hidden transition-opacity duration-200 ${
+        className={`fixed inset-0 z-50 transition-opacity duration-200 md:hidden ${
           mobileOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden={!mobileOpen}
@@ -159,14 +203,26 @@ export function Navbar() {
             {navItems.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
-                onClick={() => setMobileOpen(false)}
+                href={`/#${item.id}`}
+                onClick={(e) => handleSectionClick(e, item.id)}
                 className="rounded-lg px-3 py-2.5 font-mono text-base text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-white"
               >
                 <span className="mr-1 text-blue-400">#</span>
                 {item.label}
               </a>
             ))}
+            <a
+              href="/blog"
+              onClick={(e) => handleRouteClick(e, '/blog')}
+              className={`rounded-lg px-3 py-2.5 font-mono text-base transition-colors ${
+                isBlogRoute
+                  ? 'bg-blue-500/15 text-white'
+                  : 'text-slate-300 hover:bg-white/[0.05] hover:text-white'
+              }`}
+            >
+              <span className="mr-1 text-blue-400">/</span>
+              Blog
+            </a>
           </nav>
 
           <a

@@ -1,8 +1,10 @@
 import {
+  ArrowUpRight,
   BookOpen,
   CalendarClock,
   Cpu,
   Database,
+  Layers,
   ShieldCheck,
   Workflow,
 } from 'lucide-react';
@@ -18,7 +20,11 @@ const iconMap: Record<SystemItem['icon'], typeof Workflow> = {
   calendar: CalendarClock,
 };
 
-export function SystemsSection() {
+interface SystemsSectionProps {
+  onNavigate: (path: string) => void;
+}
+
+export function SystemsSection({ onNavigate }: SystemsSectionProps) {
   return (
     <section
       id="systems"
@@ -59,6 +65,51 @@ export function SystemsSection() {
               </article>
             );
           })}
+        </div>
+
+        {/* Interactive Walkthrough & Field Notes Callout */}
+        <div className="mt-8 flex flex-col justify-between gap-5 rounded-2xl border border-blue-500/25 bg-gradient-to-r from-[#0e1526] via-[#0d121d] to-[#0c1018] p-6 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/30 bg-blue-500/15 text-blue-300">
+              <Layers className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="font-mono text-[11px] tracking-wider text-blue-400 uppercase">
+                Interactive Control Plane &amp; Field Notes
+              </p>
+              <h3 className="mt-1 text-base font-semibold text-white">
+                Step through the live routing pipeline &amp; upgrade log
+              </h3>
+              <p className="mt-1 text-sm text-slate-400">
+                Inspect risk-based model routing, two-pass gates, ticket specs,
+                and ongoing Orchestrator &amp; Rig Dispatch upgrades on the blog.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <a
+              href="/blog/agentic-delivery-control-plane"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/blog/agentic-delivery-control-plane');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0055fe] px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-500"
+            >
+              Try Interactive Walkthrough
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/blog');
+              }}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+            >
+              All Field Notes
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -1,7 +1,11 @@
 import { profile } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
-export function Footer() {
+interface FooterProps {
+  onNavigate: (path: string) => void;
+}
+
+export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -9,7 +13,11 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-slate-500 sm:flex-row">
         <div className="flex items-center gap-3">
           <a
-            href="#top"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/');
+            }}
             className="font-mono text-sm font-semibold text-white transition-colors hover:text-blue-400"
           >
             <span className="text-blue-400">&#123;</span>NM
@@ -24,6 +32,16 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-5">
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/blog');
+            }}
+            className="font-mono text-xs text-slate-400 transition-colors hover:text-white"
+          >
+            /blog
+          </a>
           <a
             href={`mailto:${profile.socials.email}`}
             className="font-mono text-xs text-slate-400 transition-colors hover:text-white"

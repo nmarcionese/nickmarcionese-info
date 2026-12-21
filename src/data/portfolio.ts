@@ -77,10 +77,9 @@ export const profile: ProfileData = {
   company: 'MJH Life Sciences',
   department: 'Product & Engineering',
   location: 'Greater Philadelphia Area',
-  headline:
-    'I lead software delivery by running a fleet of AI coding agents the way a project manager runs a team.',
+  headline: 'Agentic Project Manager based in the Greater Philadelphia Area.',
   subheadline:
-    'Agentic Project Manager at MJH Life Sciences with 15+ years of web development experience. I scope the work, route it to the right agent and model, hold the quality gates, and ship to production.',
+    '15+ years of web development. I scope the work, coordinate parallel AI coding agents, hold the quality gates, and ship to production.',
   availability: {
     show: false,
     label: 'Open to new opportunities',
@@ -95,7 +94,7 @@ export const profile: ProfileData = {
     { label: 'role', value: 'Agentic Project Manager' },
     { label: 'company', value: 'MJH Life Sciences' },
     { label: 'experience', value: '15+ yrs Web Development' },
-    { label: 'fleet', value: 'Up to 25 concurrent seats' },
+    { label: 'capacity', value: 'Up to 25 parallel seats' },
     { label: 'location', value: 'Greater Philadelphia, PA' },
   ],
 };
